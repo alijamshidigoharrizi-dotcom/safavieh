@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سیاست و اقتصاد عصر صفوی | خوانش نهادی فصل‌های اول تا پنجم</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+:root{
+  --bg:#0b1220;--panel:#121d30;--panel2:#17253b;--ink:#f4f1e9;
+  --muted:#aebbd0;--gold:#d9b66f;--gold2:#f0d69a;--teal:#76c7b7;
+  --line:rgba(255,255,255,.13);--shadow:0 24px 70px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:"Vazirmatn",Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;
+ background:radial-gradient(circle at 12% 18%,#25476b 0,transparent 30%),radial-gradient(circle at 85% 80%,#6b4c24 0,transparent 28%)}
+.deck{height:100%;display:flex;align-items:center;justify-content:center;padding:28px}
+.slide{display:none;position:relative;width:min(1180px,96vw);height:min(690px,88vh);
+ background:linear-gradient(145deg,rgba(23,37,59,.98),rgba(14,24,40,.98));
+ border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);
+ padding:58px 68px 72px;overflow:auto;animation:enter .35s ease}
+.slide.active{display:block}
+@keyframes enter{from{opacity:.3;transform:translateY(10px)}to{opacity:1;transform:none}}
+.slide:after{content:"";position:absolute;top:0;right:0;width:7px;height:100%;background:linear-gradient(var(--gold),transparent 75%);opacity:.8}
+.kicker{color:var(--gold);font-size:14px;font-weight:700;letter-spacing:.3px;margin-bottom:14px}
+h1{font-size:clamp(34px,5vw,62px);line-height:1.35;margin:0 0 22px;font-weight:900}
+h2{font-size:clamp(27px,3.3vw,40px);line-height:1.4;margin:0 0 28px;color:var(--gold2)}
+h3{font-size:21px;margin:0 0 10px;color:var(--gold2)}
+p{font-size:18px;line-height:2;margin:10px 0;color:#e8edf5}
+.lead{font-size:22px;line-height:2.1;color:#e9e4d8;max-width:900px}
+.sub{color:var(--muted);font-size:17px;line-height:1.9}
+.gold{color:var(--gold2)}.teal{color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.card p{font-size:16px;line-height:1.9;margin:6px 0 0;color:#dce4ef}
+ul{padding:0 23px 0 0;margin:12px 0}
+li{font-size:18px;line-height:2;margin:7px 0;color:#e8edf5}
+.small li{font-size:16px;line-height:1.85}
+.quote{border-right:3px solid var(--gold);padding:10px 20px;margin:22px 0;background:rgba(217,182,111,.08);border-radius:0 14px 14px 0}
+.quote p{font-size:19px;color:#f4e8c9;margin:0}
+.tag{display:inline-block;padding:7px 13px;border:1px solid rgba(217,182,111,.4);border-radius:30px;color:var(--gold2);font-size:13px;margin:5px 4px}
+.big-number{font-size:42px;color:var(--gold);font-weight:900;line-height:1}
+.flow{display:flex;align-items:stretch;gap:10px;margin:28px 0}
+.flow div{flex:1;text-align:center;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:17px 10px;font-weight:700;line-height:1.7}
+.flow b{color:var(--gold);font-size:22px;display:block;margin-bottom:5px}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+th,td{padding:13px 14px;border-bottom:1px solid var(--line);text-align:right;line-height:1.8}
+th{color:var(--gold2);background:rgba(217,182,111,.08)}
+td{color:#e5ebf4}
+.footer{position:absolute;bottom:24px;right:68px;left:68px;display:flex;justify-content:space-between;align-items:center;color:#8191a8;font-size:12px}
+.controls{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:rgba(8,14,24,.88);border:1px solid var(--line);padding:9px 13px;border-radius:40px;z-index:10;backdrop-filter:blur(12px)}
+button{font:inherit;border:0;cursor:pointer;color:#142033;background:var(--gold);padding:9px 17px;border-radius:24px;font-weight:800}
+button.secondary{background:rgba(255,255,255,.1);color:var(--ink);border:1px solid var(--line)}
+#counter{color:#dce4ef;font-size:13px;min-width:62px;text-align:center}
+.progress{position:fixed;top:0;right:0;height:4px;background:var(--gold);width:0;z-index:20;transition:width .25s}
+.note{font-size:14px;color:var(--muted);line-height:1.8;margin-top:20px}
+.center{display:flex;flex-direction:column;justify-content:center;height:100%}
+.rule{height:1px;background:var(--line);margin:22px 0}
+@media(max-width:760px){
+ .deck{padding:8px}.slide{width:100%;height:calc(100vh - 78px);padding:34px 25px 65px;border-radius:18px}
+ .grid,.grid.three{grid-template-columns:1fr}.flow{flex-direction:column}
+ .footer{right:25px;left:25px;bottom:16px}.lead{font-size:18px}p,li{font-size:16px}
+}
+@media print{
+ html,body{overflow:visible;height:auto;background:white;color:#111}
+ .deck{display:block;padding:0}.slide{display:block!important;width:100%;height:100vh;page-break-after:always;border-radius:0;box-shadow:none;background:#142238;color:white}
+ .controls,.progress{display:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="deck">
+
+<section class="slide active">
+ <div class="center">
+  <div class="kicker">خوانش تاریخی با رویکرد اقتصاد سیاسی نهادی</div>
+  <h1>سیاست و اقتصاد<br><span class="gold">عصر صفوی</span></h1>
+  <p class="lead">تحلیل فصل‌های اول تا پنجم با تمرکز بر شکل‌گیری دولت، نهادسازی، مالکیت، امنیت و زیرساخت‌های تجارت</p>
+  <div class="rule"></div>
+  <div><span class="tag">باستانی پاریزی</span><span class="tag">اقتصاد نهادی</span><span class="tag">تاریخ اقتصادی ایران</span></div>
+  <p class="sub">پرسش محوری: دولت صفوی چگونه قدرت سیاسی را به ظرفیت حکمرانی و فعالیت اقتصادی تبدیل کرد؟</p>
+ </div>
+ <div class="footer"><span>ارائه تحلیلی | فصل‌های ۱ تا ۵</span><span>۰۱</span></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">نقطه عزیمت بحث</div>
+ <h2>چرا تاریخ صفویه را نهادی بخوانیم؟</h2>
+ <p class="lead">هدف فقط روایت رویدادها و پادشاهان نیست؛ می‌خواهیم بفهمیم چه قواعد، سازمان‌ها و سازوکارهایی امکان شکل‌گیری و استمرار قدرت سیاسی و فعالیت اقتصادی را فراهم کردند.</p>
+ <div class="grid three">
+  <div class="card"><h3>قدرت</h3><p>قدرت چگونه شکل می‌گیرد، مشروع می‌شود و تثبیت می‌گردد؟</p></div>
+  <div class="card"><h3>اقتصاد</h3><p>منابع، مالکیت و درآمد حکومت چگونه سازمان‌دهی می‌شوند؟</p></div>
+  <div class="card"><h3>نهاد</h3><p>چه قواعدی تعاملات سیاسی و اقتصادی را قابل پیش‌بینی می‌کنند؟</p></div>
+ </div>
+ <div class="footer"><span>چارچوب مسئله</span><span>۰۲</span></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">چارچوب نظری</div>
+ <h2>نهاد در نگاه داگلاس نورث</h2>
+ <div class="quote"><p>نهادها «قواعد بازی» هستند؛ محدودیت‌های رسمی و غیررسمی‌ای که تعاملات انسانی را شکل می‌دهند.</p></div>
+ <div class="grid">
+  <div class="card"><h3>نهادها</h3><p>قواعد مالکیت، قرارداد، جانشینی، مالیات، امنیت و هنجارهای اجتماعی.</p></div>
+  <div class="card"><h3>سازمان‌ها</h3><p>دولت، ارتش، دیوان، بازارها و مجموعه‌هایی که در چارچوب قواعد فعالیت می‌کنند.</p></div>
+ </div>
+ <p class="note">تمایز مهم: کاروان‌سرا یا دیوان به‌خودی‌خود «نهاد» به معنای دقیق نورث نیست؛ قواعد اداره و استفاده از آنها جنبه نهادی دارند.</p>
+ <div class="footer"><span>مبنای مفهومی تحلیل</span><span>۰۳</span></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">فصل اول | شروع یک حکومت</div>
+ <h2>از جنبش سیاسی ـ مذهبی تا تشکیل دولت</h2>
+ <p class="lead">مسئله محوری فصل، چگونگی تبدیل یک جنبش و نیروی سیاسی به حکومتی مستقر است؛ یعنی گذار از قدرت‌گیری به ایجاد ساختار حکمرانی.</p>
+ <div class="grid">
+  <div class="card"><h3>مشروعیت</h3><p>هویت مذهبی و پیوندهای اعتقادی، پشتوانه‌ای برای بسیج نیروها و پذیرش قدرت فراهم می‌کنند.</p></div>
+  <div class="card"><h3>نیروی مؤسس</h3><p>قزلباش‌ها در شکل‌گیری و استقرار قدرت اولیه صفوی نقش مهمی دارند.</p></div>
+  <div class="card"><h3>تمرکز قدرت</h3><p>حکومت باید نیروها و اقتدارهای پراکنده را در یک مرکز سیاسی سامان دهد.</p></div>
+  <div class="card"><h3>مسئله نهادی</h3><p>چگونه اقتدار اولیه به قواعد و ساختارهایی فراتر از رابطه شخصی با رهبر تبدیل می‌شود؟</p></div>
+ </div>
+ <div class="footer"><span>فصل اول</span><span>۰۴</span></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">تحلیل نهادی فصل اول</div>
+ <h2>مشروعیت، ائتلاف و مسئله دولت‌سازی</h2>
+ <div class="flow">
+  <div><b>۱</b>بسیج نیروها</div><div><b>۲</b>کسب قدرت</div><div><b>۳</b>تثبیت اقتدار</div><div><b>۴</b>ساخت دولت</div>
+ </div>
+ <p>ائتلافی که در مرحله کسب قدرت کارآمد است، لزوماً برای اداره بلندمدت کشور کافی نیست. دولت‌سازی به تقسیم کار، قواعد روشن و سازوکارهای پایدار نیاز دارد.</p>
+ <div class="quote"><p>پرسش نهادی: آیا مشروعیت و اقتدار حکومت به قواعد پایدار تبدیل می‌شود یا همچنان به شخص رهبر و ائتلاف اولیه وابسته می‌ماند؟</p></div>
+ <div class="footer"><span>از قدرت‌گیری تا دولت‌سازی</span><span>۰۵</span></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">فصل دوم | پایه‌ریزی با سنگ و آتش</div>
+ <h2>تثبیت حکومت؛ عبور از تأسیس به اداره</h2>
+ <p class="lead">پس از شکل‌گیری حکومت، مسئله اصلی دیگر صرفاً تصرف قدرت نیست؛ حکومت باید بتواند امنیت، منابع مالی، اداره سرزمین و اطاعت از تصمیمات مرکزی را تأمین کند.</p>
+ <div class="grid three">
+  <div class="card"><h3>امنیت</h3><p>کنترل تهدیدها و ایجاد نظم سیاسی.</p></div>
+  <div class="card"><h3>منابع</h3><p>تأمین درآمد و منابع لازم برای اداره حکومت.</p></div>
+  <div class="card"><h3>اداره</h3><p>ایجاد سازوکارهای اجرایی و اداری در قلمرو.</p></div>
+ </div>
+ <p class="note">این سه حوزه به یکدیگر وابسته‌اند: دولت بدون منابع، ظرفیت اجرایی محدودی دارد؛ بدون امنیت نیز نمی‌تواند قواعد خود را در سراسر قلمرو اجرا کند.</p>
+ <div class="footer"><span>فصل دوم</span><span>۰۶</span></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">تحلیل نهادی فصل دوم</div>
+ <h2>ظرفیت دولت و تعارض نیروهای قدرت</h2>
+ <p>دولت مرکزی برای تثبیت خود ناگزیر است میان نیروهای مؤسس، صاحبان قدرت محلی و دستگاه اداری توازن برقرار کند.</p>
+ <div class="grid">
+  <div class="card"><h3>مسئله تمرکز</h3><p>تمرکز قدرت می‌تواند توان تصمیم‌گیری و اجرای سیاست را افزایش دهد.</p></div>
+  <div class="card"><h3>مسئله محدودیت</h3><p>تمرکز بیش از اندازه، اگر با قواعد پاسخ‌گو همراه نباشد، می‌تواند به شخص‌محوری و وابستگی اداره کشور منجر شود.</p></div>
+ </div>
+ <div class="quote"><p>ظرفیت دولت فقط میزان قدرت حاکم نیست؛ توان اجرای قواعد، تأمین خدمات و استمرار اداره کشور نیز هست.</p></div>
+ <div class="footer"><span>ظرفیت حکمرانی</span><span>۰۷</span></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">فصل سوم | زیربنا تجدید می‌شود</div>
+ <h2>بازسازی ساختار قدرت و اصلاحات حکومتی</h2>
+ <p class="lead">این فصل را می‌توان از منظر تلاش حکومت برای بازسازی پایه‌های قدرت و اصلاح سازوکارهای نظامی، اداری و اقتصادی مطالعه کرد؛ به‌ویژه در دوره شاه عباس اول.</p>
+ <div class="grid">
+  <div class="card"><h3>بازآرایی قدرت نظامی</h3><p>کاهش وابستگی کامل به نیروهای سنتی و ایجاد توازن تازه در ساختار قدرت.</p></div>
+  <div class="card"><h3>تقویت مرکز</h3><p>افزایش توان حکومت مرکزی در برابر قدرت‌های رقیب و نیروهای محلی.</p></div>
+  <div class="card"><h3>تجارت و ارتباطات</h3><p>توجه به رونق اقتصادی و پیوندهای تجاری در کنار تقویت اقتدار سیاسی.</p></div>
+  <div class="card"><h3>پرسش نهادی</h3><p>آیا اصلاحات به قواعد پایدار تبدیل شدند یا بیش از اندازه به توانایی شاه وابسته ماندند؟</p></div>
+ </div>
+ <div class="footer"><span>فصل سوم</span><span>۰۸</span></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">تحلیل نهادی فصل سوم</div>
+ <h2>اصلاح ساختار با نهادسازی یکسان نیست</h2>
+ <p>اصلاحات می‌توانند در کوتاه‌مدت کارآمدی حکومت را افزایش دهند؛ اما نهادسازی زمانی عمیق‌تر است که قواعد و سازمان‌ها بتوانند مستقل از فرد اصلاح‌گر به کار خود ادامه دهند.</p>
+ <table>
+  <thead><tr><th>اصلاح حکومتی</th><th>نهادسازی پایدار</th></tr></thead>
+  <tbody>
+   <tr><td>تغییر در ترکیب نیروها</td><td>قاعده روشن برای سازمان‌دهی و جانشینی</td></tr>
+   <tr><td>افزایش اقتدار شاه</td><td>تقویت ظرفیت اجرایی و اداری دولت</td></tr>
+   <tr><td>اقدام عمرانی یا نظامی</td><td>تأمین مالی، نگهداری و استمرار سازوکارها</td></tr>
+  </tbody>
+ </table>
+ <div class="quote"><p>معیار سنجش اصلاحات، فقط موفقیت در زمان اجرا نیست؛ دوام و قابلیت تکرار آنها نیز اهمیت دارد.</p></div>
+ <div class="footer"><span>تمایز اصلاح و نهادسازی</span><span>۰۹</span></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">فصل چهارم | زمین، سرچشمه درآمد</div>
+ <h2>مالکیت زمین و ساختار درآمدی حکومت</h2>
+ <p class="lead">زمین در اقتصاد پیشامدرن فقط یک دارایی خصوصی نبود؛ منبع درآمد، ابزار اعمال قدرت و یکی از پایه‌های سازمان‌دهی رابطه حکومت با جامعه به شمار می‌رفت.</p>
+ <div class="grid">
+  <div class="card"><h3>انواع مالکیت و تخصیص</h3><p>تحلیل انواع زمین‌ها و شیوه‌های واگذاری یا اداره آنها، از جمله املاک خاصه و ممالک و دیگر صورت‌های مالکیت و بهره‌برداری.</p></div>
+  <div class="card"><h3>درآمد و قدرت</h3><p>شیوه تخصیص زمین و عواید آن بر منابع مالی حکومت و قدرت گروه‌های مختلف اثر می‌گذارد.</p></div>
+  <div class="card"><h3>حقوق مالکیت</h3><p>امنیت تصرف، حدود اختیار و امکان انتقال یا بهره‌برداری، بر انگیزه تولید و سرمایه‌گذاری اثر دارد.</p></div>
+  <div class="card"><h3>پرسش نهادی</h3><p>حقوق مالکیت تا چه اندازه روشن، قابل پیش‌بینی و مستقل از اراده صاحبان قدرت بوده است؟</p></div>
+ </div>
+ <div class="footer"><span>فصل چهارم</span><span>۱۰</span></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">تحلیل نهادی فصل چهارم</div>
+ <h2>مالکیت؛ پیوند اقتصاد و قدرت سیاسی</h2>
+ <div class="flow">
+  <div><b>حقوق مالکیت</b>امنیت تصرف</div><div><b>انگیزه</b>تولید و سرمایه‌گذاری</div><div><b>مازاد</b>درآمد و ثروت</div><div><b>قدرت</b>منابع حکومت</div>
+ </div>
+ <p>نحوه تعریف و اجرای حقوق مالکیت، بر توزیع منابع و قدرت اثر می‌گذارد. اگر دسترسی به زمین و درآمد آن به روابط شخصی و تصمیم‌های غیرقابل پیش‌بینی وابسته باشد، امنیت اقتصادی کاهش می‌یابد.</p>
+ <div class="quote"><p>پرسش محوری: نظام مالکیت زمین چگونه هم‌زمان منابع حکومت را تأمین و ساختار قدرت اجتماعی را بازتولید می‌کند؟</p></div>
+ <div class="footer"><span>حقوق مالکیت و توزیع منابع</span><span>۱۱</span></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">فصل پنجم | امنیت، کاروان‌سالار، ثروت</div>
+ <h2>امنیت؛ پیش‌شرط تجارت و انباشت ثروت</h2>
+ <p class="lead">تجارت فقط به وجود کالا و خریدار و فروشنده وابسته نیست. کالا باید بتواند با هزینه و خطر قابل‌قبول از مبدأ به مقصد برسد.</p>
+ <div class="grid three">
+  <div class="card"><h3>امنیت جانی</h3><p>حفاظت از مسافران و کاروانیان.</p></div>
+  <div class="card"><h3>امنیت کالا</h3><p>کاهش خطر تعرض، غارت و خسارت.</p></div>
+  <div class="card"><h3>پیش‌بینی‌پذیری</h3><p>امکان برنامه‌ریزی برای سفر و مبادله.</p></div>
+ </div>
+ <div class="quote"><p>امنیت اقتصادی تنها نبود جنگ نیست؛ وجود نظم و قابلیت اتکا در فعالیت روزمره اقتصادی نیز هست.</p></div>
+ <div class="footer"><span>فصل پنجم</span><span>۱۲</span></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">فصل پنجم</div>
+ <h2>راه‌ها؛ شبکه اتصال اقتصاد</h2>
+ <p>راه‌ها شهرها، بازارها، مراکز تولید و مناطق مختلف را به یکدیگر متصل می‌کنند. اما وجود مسیر به‌تنهایی کافی نیست؛ مسیر باید امن، قابل استفاده و قابل نگهداری باشد.</p>
+ <div class="grid">
+  <div class="card"><h3>زیرساخت ارتباطی</h3><p>اتصال مراکز تولید و مبادله، گسترش دامنه بازار را ممکن می‌کند.</p></div>
+  <div class="card"><h3>کالای عمومی</h3><p>راه امن و قابل استفاده، منفعتی فراتر از یک تاجر یا یک بنگاه ایجاد می‌کند.</p></div>
+ </div>
+ <p class="note">در خوانش نهادی، راه‌سازی بخشی از ظرفیت دولت در تأمین زیرساخت عمومی است؛ نگهداری و استمرار آن نیز به همان اندازه اهمیت دارد.</p>
+ <div class="footer"><span>زیرساخت و ظرفیت دولت</span><span>۱۳</span></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">فصل پنجم</div>
+ <h2>کاروان‌سرا؛ زیرساخت پشتیبان بازار</h2>
+ <p>کاروان‌سرا فقط محل اقامت نبود؛ در شبکه جابه‌جایی کالا و مسافر، خدماتی برای توقف، استراحت، نگهداری بار و پشتیبانی از حرکت کاروان فراهم می‌کرد.</p>
+ <div class="grid three">
+  <div class="card"><h3>اقامت</h3><p>امکان توقف و استراحت کاروانیان.</p></div>
+  <div class="card"><h3>نگهداری</h3><p>فضا و امکانات مرتبط با کالا و چهارپایان.</p></div>
+  <div class="card"><h3>تداوم حرکت</h3><p>کمک به استمرار سفر در مسیرهای طولانی.</p></div>
+ </div>
+ <div class="quote"><p>کاروان‌سرا یک سازمان یا زیرساخت فیزیکی است؛ قواعد اداره، نگهداری و دسترسی به آن جنبه نهادی دارند.</p></div>
+ <div class="footer"><span>زیرساخت تجارت</span><span>۱۴</span></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">فصل پنجم</div>
+ <h2>کاروان‌سالاری؛ هماهنگی فعالیت اقتصادی</h2>
+ <p>حرکت کاروان به هماهنگی میان افراد، بارها، حیوانات و نیازهای مسیر وابسته است. مدیریت این حرکت، بخشی از سازمان‌دهی تجارت در مسیرهای طولانی محسوب می‌شود.</p>
+ <div class="flow">
+  <div><b>تجمیع</b>افراد و کالاها</div><div><b>هماهنگی</b>حرکت و توقف</div><div><b>حفاظت</b>کاهش ریسک مسیر</div><div><b>تحویل</b>رسیدن کالا به مقصد</div>
+ </div>
+ <p class="sub">از منظر امروز می‌توان این مسئله را با مدیریت لجستیک و زنجیره تأمین مقایسه کرد؛ البته نباید مفاهیم مدرن را عیناً به ساختار تاریخی صفوی نسبت داد.</p>
+ <div class="footer"><span>هماهنگی و مبادله</span><span>۱۵</span></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">تحلیل نهادی فصل پنجم</div>
+ <h2>امنیت چگونه هزینه مبادله را کاهش می‌دهد؟</h2>
+ <div class="flow">
+  <div><b>امنیت راه</b>کاهش ریسک</div><div><b>زیرساخت</b>کاهش دشواری حمل‌ونقل</div><div><b>اطمینان</b>کاهش نااطمینانی</div><div><b>تجارت</b>گسترش مبادله</div>
+ </div>
+ <p>هرچه خطر و هزینه انتقال کالا کمتر و قواعد قابل پیش‌بینی‌تر باشد، امکان گسترش مبادله و پیوند بازارها بیشتر می‌شود.</p>
+ <div class="quote"><p>دولت از طریق تأمین امنیت و زیرساخت عمومی، فقط نظم سیاسی ایجاد نمی‌کند؛ شرایط فعالیت اقتصادی را نیز شکل می‌دهد.</p></div>
+ <div class="footer"><span>هزینه مبادله و بازار</span><span>۱۶</span></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">جمع‌بندی پنج فصل</div>
+ <h2>مسیر تحول مسئله نهادی در کتاب</h2>
+ <table>
+  <thead><tr><th>فصل</th><th>موضوع تاریخی</th><th>مسئله نهادی</th></tr></thead>
+  <tbody>
+   <tr><td>۱</td><td>شروع یک حکومت</td><td>مشروعیت و شکل‌گیری قدرت</td></tr>
+   <tr><td>۲</td><td>پایه‌ریزی با سنگ و آتش</td><td>تثبیت قدرت و ظرفیت دولت</td></tr>
+   <tr><td>۳</td><td>زیربنا تجدید می‌شود</td><td>اصلاح ساختار و استمرار نهادی</td></tr>
+   <tr><td>۴</td><td>زمین، سرچشمه درآمد</td><td>مالکیت و تخصیص منابع</td></tr>
+   <tr><td>۵</td><td>امنیت، کاروان‌سالار، ثروت</td><td>امنیت اقتصادی و کالای عمومی</td></tr>
+  </tbody>
+ </table>
+ <div class="footer"><span>نقشه تحلیلی کتاب تا اینجا</span><span>۱۷</span></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">صورت‌بندی مسئله پژوهش</div>
+ <h2>پنج پرسش نهادی برای مطالعه صفویه</h2>
+ <ol>
+  <li>مشروعیت سیاسی چگونه تولید و بازتولید می‌شود؟</li>
+  <li>قدرت میان مرکز، نیروهای نظامی و صاحبان قدرت محلی چگونه توزیع می‌شود؟</li>
+  <li>دولت چگونه منابع مالی و ظرفیت اجرایی خود را تأمین می‌کند؟</li>
+  <li>حقوق مالکیت و دسترسی به منابع تا چه اندازه روشن و قابل پیش‌بینی است؟</li>
+  <li>امنیت و زیرساخت‌های اقتصادی چگونه ایجاد و در طول زمان حفظ می‌شوند؟</li>
+ </ol>
+ <p class="note">این پرسش‌ها چارچوب اولیه‌اند؛ فصل‌های بعدی کتاب می‌توانند آنها را تکمیل یا اصلاح کنند.</p>
+ <div class="footer"><span>نظام مسائل نهادی</span><span>۱۸</span></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">پیوند با ایران معاصر</div>
+ <h2>از تجربه تاریخی تا پرسش‌های امروز</h2>
+ <div class="grid">
+  <div class="card"><h3>شخص‌محوری یا قاعده‌مندی؟</h3><p>آیا اداره امور به افراد وابسته است یا قواعد و سازمان‌های پایدار؟</p></div>
+  <div class="card"><h3>ظرفیت دولت</h3><p>آیا دولت توان اجرای سیاست و تأمین خدمات عمومی را دارد؟</p></div>
+  <div class="card"><h3>امنیت اقتصادی</h3><p>آیا فعالان اقتصادی می‌توانند آینده را تا حدی پیش‌بینی کنند؟</p></div>
+  <div class="card"><h3>زیرساخت و مالکیت</h3><p>آیا زیرساخت‌ها نگهداری می‌شوند و حقوق مالکیت قابل اتکاست؟</p></div>
+ </div>
+ <p class="note">اینها مقایسه‌های مسئله‌محورند، نه ادعای یکسان بودن ساختار صفوی و ایران امروز.</p>
+ <div class="footer"><span>دلالت‌های معاصر</span><span>۱۹</span></div>
+</section>
+
+<section class="slide">
+ <div class="kicker">نتیجه‌گیری موقت</div>
+ <h2>گزاره محوری ارائه</h2>
+ <div class="quote"><p style="font-size:23px;line-height:2.1">توسعه و ثبات اقتصادی به ظرفیت دولت برای تأمین امنیت، تنظیم روابط مالکیت و فراهم کردن زیرساخت‌های عمومی وابسته است؛ اما پایداری این ظرفیت، به کیفیت قواعد و نهادهایی بستگی دارد که فراتر از اراده اشخاص عمل می‌کنند.</p></div>
+ <p>پنج فصل نخست کتاب را می‌توان روایتی از شکل‌گیری قدرت، تلاش برای تثبیت دولت و فراهم‌کردن پایه‌های اقتصادی و ارتباطی آن دانست. مسئله نهایی ما این است که کدام‌یک از این سازوکارها به نهادهای پایدار تبدیل شدند.</p>
+ <div class="footer"><span>پایان بخش نخست ارائه</span><span>۲۰</span></div>
+</section>
+
+<section class="slide">
+ <div class="center">
+  <div class="kicker">برای بحث و گفت‌وگو</div>
+  <h1 style="font-size:48px">یک پرسش پایانی</h1>
+  <p class="lead">اگر یک حکومت بتواند با اراده و توانایی یک پادشاه، راه بسازد، امنیت برقرار کند و تجارت را رونق دهد، اما نتواند قواعد این خدمات را مستقل از شخص او استمرار بخشد، آیا می‌توان آن را حکومتی نهادساز دانست؟</p>
+  <div class="rule"></div>
+  <p class="gold" style="font-size:22px;font-weight:800">تفاوت «حکمرانی موفق» و «نهادهای پایدار» چیست؟</p>
+ </div>
+ <div class="footer"><span>پرسش برای مشارکت مخاطبان</span><span>۲۱</span></div>
+</section>
+
+</div>
+<div class="controls">
+ <button class="secondary" id="prev">قبلی</button>
+ <span id="counter">۱ / ۲۱</span>
+ <button id="next">بعدی</button>
+ <button class="secondary" id="fs">تمام‌صفحه</button>
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let current=0;
+const counter=document.getElementById('counter');
+const progress=document.getElementById('progress');
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+function show(n){
+ current=Math.max(0,Math.min(slides.length-1,n));
+ slides.forEach((s,i)=>s.classList.toggle('active',i===current));
+ counter.textContent=fa(current+1)+' / '+fa(slides.length);
+ progress.style.width=((current+1)/slides.length*100)+'%';
+}
+document.getElementById('next').onclick=()=>show(current+1);
+document.getElementById('prev').onclick=()=>show(current-1);
+document.getElementById('fs').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
+document.addEventListener('keydown',e=>{
+ if(['ArrowLeft','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();show(current+1)}
+ if(['ArrowRight','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(current-1)}
+ if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);
+});
+let touchX=0;
+document.addEventListener('touchstart',e=>touchX=e.changedTouches[0].screenX,{passive:true});
+document.addEventListener('touchend',e=>{let dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>65)show(current+(dx<0?1:-1))},{passive:true});
+show(0);
+</script>
+</body>
+</html>
